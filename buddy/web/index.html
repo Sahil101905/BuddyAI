@@ -6,6 +6,7 @@
   <title>Buddy · Core</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
+  <script src="/chat.js" defer></script>
 </head>
 <body>
   <main>
@@ -14,7 +15,20 @@
     <section aria-labelledby="connect-title">
       <h2 id="connect-title">Connect to your core</h2>
       <p>Paste the token from your local <code>.buddy/token</code> file. It stays in this page’s memory.</p>
-      <form id="connect"><label for="token">API token</label><div class="row"><input id="token" type="password" autocomplete="off" required><button>Connect</button></div></form>
+      <form id="connect"><label for="token">Local connection token</label><div class="row"><input id="token" type="password" autocomplete="off" required><button>Connect</button></div></form>
+    </section>
+    <section aria-labelledby="conversation-title">
+      <div class="row"><h2 id="conversation-title">Talk to Buddy</h2><button id="new-conversation" class="secondary" type="button">New conversation</button></div>
+      <p id="model-status" role="status">Connect to check model setup.</p>
+      <div id="conversation" class="conversation" role="log" aria-live="polite"><p>Your conversation will appear here.</p></div>
+      <form id="chat-form">
+        <label for="chat-message">Your message</label>
+        <textarea id="chat-message" rows="3" maxlength="8000" placeholder="Check the Buddy project, or open Notepad." required></textarea>
+        <div class="row chat-actions"><button id="chat-send" disabled>Send</button><button id="record" type="button" class="secondary" disabled>Record voice</button><button id="cancel-turn" type="button" class="secondary" hidden>Cancel reply</button></div>
+      </form>
+      <label class="check-label"><input type="checkbox" id="speak">Read replies aloud using an available local device voice</label>
+      <p class="muted">Recording asks for microphone access. When stopped, audio is sent to OpenAI for transcription. Review the text, then send it. Conversation and tool results are also sent to OpenAI when you send a message.</p>
+      <p id="chat-notice" role="status">API setup: put your key in the local .env file. Never paste it into this chat panel.</p>
     </section>
     <section aria-labelledby="request-title">
       <h2 id="request-title">Start a task</h2>

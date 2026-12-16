@@ -23,12 +23,19 @@ First integrated demo: request a MORPH project check through OpenFrame's
 simulator; Buddy performs the check; the same task/result appears on the MORPH
 screen and OpenFrame. A second bounded action demonstrates task-specific approval.
 
-## 2. Add intelligence and voice
+## 2. Conversation and voice (initial implementation)
 
-Add a replaceable model adapter that proposes typed actions. Keep execution,
-permissions, task state and cancellation outside model-generated text. Begin with
-push-to-talk through a desktop microphone and streamed text/audio responses.
-Measure request acknowledgement, first response and execution time separately.
+The OpenAI adapter now proposes typed desktop actions through the Responses API.
+The default model is GPT-6.2 Sol with low reasoning effort; model and effort are
+configurable. A separate conversation worker preserves desktop responsiveness.
+Local transcripts/history, tool receipts and cancellation are independent of model
+text. Push-to-talk uses recorded-audio transcription followed by user review;
+optional readback uses an available local browser voice.
+
+Live model access still requires the user's API key and credits. Evaluate actual
+conversation quality/latency with a small representative task set before choosing
+a more expensive default. Next additions: streaming replies, richer configured
+desktop tools and full-duplex voice once the bounded tool loop is reliable.
 
 ## 3. Durable context
 

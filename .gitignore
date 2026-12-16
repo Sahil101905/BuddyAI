@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 .env
 projects.local.json
+apps.local.json

@@ -72,6 +72,7 @@ $('connect').addEventListener('submit', async event => {
     }));
     $('token').value = '';
     $('notice').textContent = 'Connected. Task history is shared across clients using this core.';
+    window.dispatchEvent(new Event('buddy-connected'));
     lastView = '';
     await refresh();
   } catch (error) {
@@ -107,4 +108,7 @@ $('request').addEventListener('submit', async event => {
   finally { $('submit').disabled = !token; }
 });
 
-setInterval(refresh, 1000);
+setInterval(async () => {
+  await refresh();
+  if (typeof refreshConversation === 'function') await refreshConversation();
+}, 1000);
