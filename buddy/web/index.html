@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddy · Core</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><div><p class="eyebrow">YOUR SHARED WORKSPACE</p><h1>Buddy<span> / Core</span></h1></div><span id="connection" class="badge">Disconnected</span></header>
+    <p class="intro">One task history. Every interface.</p>
+    <section aria-labelledby="connect-title">
+      <h2 id="connect-title">Connect to your core</h2>
+      <p>Paste the token from your local <code>.buddy/token</code> file. It stays in this page’s memory.</p>
+      <form id="connect"><label for="token">API token</label><div class="row"><input id="token" type="password" autocomplete="off" required><button>Connect</button></div></form>
+    </section>
+    <section aria-labelledby="request-title">
+      <h2 id="request-title">Start a task</h2>
+      <form id="request">
+        <label for="action">Action</label><select id="action"><option value="demo.echo">Send a demo message</option><option value="project.status">Check a project’s Git status</option></select>
+        <div id="message-field"><label for="message">Message</label><input id="message" value="Hello from Buddy" maxlength="2000"></div>
+        <div id="project-field" hidden><label for="project">Configured project</label><select id="project"></select><p>Projects are configured on the desktop, outside the repository.</p></div>
+        <button id="submit" disabled>Start task</button>
+      </form>
+      <p id="notice" role="status" aria-live="polite">Connect to start. Demo messages do not use an AI model.</p>
+    </section>
+    <section aria-labelledby="tasks-title"><div class="row"><h2 id="tasks-title">Shared task history</h2><span class="muted">Refreshes every second</span></div><div id="tasks"><p>No tasks loaded.</p></div></section>
+    <footer>Buddy Core V0 · Local desktop · Robot motion is not connected</footer>
+  </main>
+</body>
+</html>

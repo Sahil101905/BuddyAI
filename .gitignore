@@ -1,0 +1,6 @@
+.buddy/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+projects.local.json
