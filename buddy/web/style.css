@@ -1,0 +1,32 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0a1018; color: #e7edf5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 850px; margin: 0 auto; padding: 48px 24px; }
+header, .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.eyebrow { font-size: 11px; letter-spacing: .18em; color: #78d6cb; }
+h1 { font-size: 40px; letter-spacing: -.04em; margin: 8px 0; }
+h1 span { color: #7e8da4; font-weight: 400; }
+h2 { font-size: 18px; margin: 0 0 16px; }
+h3 { font-size: 15px; margin: 0; }
+p { line-height: 1.6; font-size: 14px; color: #a7b5c9; }
+.intro { font-size: 19px; margin-bottom: 32px; }
+section { background: #111c2a; border: 1px solid #253247; border-radius: 18px; padding: 24px; margin: 18px 0; }
+label { display: block; font-size: 13px; margin: 16px 0 8px; }
+input, select, button { min-height: 48px; border-radius: 9px; font: inherit; font-size: 15px; }
+input, select { width: 100%; border: 1px solid #394b65; background: #0c1522; color: #edf3fa; padding: 12px; }
+button { background: #83e0d0; color: #09251f; border: 0; padding: 12px 22px; cursor: pointer; font-weight: 650; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #bceee7; outline-offset: 3px; }
+#submit { margin-top: 20px; }
+.badge { font-size: 12px; padding: 7px 12px; border-radius: 20px; background: #243348; white-space: nowrap; }
+.completed { background: #163d35; color: #9ee6d4; }
+.failed, .error { color: #ffb1ac; }
+.running { color: #f9da91; }
+.muted, .task-id { font-size: 12px; color: #8799b2; }
+.task { padding: 20px 0; border-top: 1px solid #29364a; }
+.task-id { overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #0b1420; padding: 14px; border-radius: 8px; line-height: 1.6; font-size: 12px; }
+.secondary { background: #293a50; color: #dce5f0; }
+footer { font-size: 12px; color: #8191a7; margin-top: 28px; }
+[hidden] { display: none !important; }
+@media (max-width: 550px) { main { padding: 24px 16px; } section { padding: 18px; } h1 { font-size: 32px; } .row { flex-wrap: wrap; } .row input { flex: 1 1 100%; } }
