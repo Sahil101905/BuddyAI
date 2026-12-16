@@ -12,8 +12,8 @@ p { line-height: 1.6; font-size: 14px; color: #a7b5c9; }
 .intro { font-size: 19px; margin-bottom: 32px; }
 section { background: #111c2a; border: 1px solid #253247; border-radius: 18px; padding: 24px; margin: 18px 0; }
 label { display: block; font-size: 13px; margin: 16px 0 8px; }
-input, select, button { min-height: 48px; border-radius: 9px; font: inherit; font-size: 15px; }
-input, select { width: 100%; border: 1px solid #394b65; background: #0c1522; color: #edf3fa; padding: 12px; }
+input, select, button, textarea { min-height: 48px; border-radius: 9px; font: inherit; font-size: 15px; }
+input, select, textarea { width: 100%; border: 1px solid #394b65; background: #0c1522; color: #edf3fa; padding: 12px; }
 button { background: #83e0d0; color: #09251f; border: 0; padding: 12px 22px; cursor: pointer; font-weight: 650; }
 button:disabled { opacity: .4; cursor: default; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #bceee7; outline-offset: 3px; }
@@ -29,4 +29,13 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #0b1420; paddi
 .secondary { background: #293a50; color: #dce5f0; }
 footer { font-size: 12px; color: #8191a7; margin-top: 28px; }
 [hidden] { display: none !important; }
+.conversation { max-height: 420px; overflow-y: auto; margin: 20px 0; }
+.bubble { background: #0b1420; border-radius: 12px; padding: 14px 18px; margin: 12px 0; }
+.bubble.user { margin-left: 32px; border-left: 3px solid #54708f; }
+.bubble.assistant { margin-right: 32px; border-left: 3px solid #83e0d0; }
+.bubble p { color: #dbe5f0; white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 0; }
+.bubble strong { font-size: 12px; color: #89d9cc; }
+.chat-actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 14px; }
+.check-label { display: flex; gap: 10px; align-items: center; }
+.check-label input { width: 18px; min-height: 18px; }
 @media (max-width: 550px) { main { padding: 24px 16px; } section { padding: 18px; } h1 { font-size: 32px; } .row { flex-wrap: wrap; } .row input { flex: 1 1 100%; } }
